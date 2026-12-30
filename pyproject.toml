@@ -1,0 +1,101 @@
+[project]
+name = "uav-ews"
+version = "0.1.0"
+description = "UAV Early Warning System — 3-horizon failure prediction (H=10/20/30s)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12,<3.13"
+
+# ── Залежності production ──────────────────────────────────────────────────────
+dependencies = [
+    # --- backend API ---
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "websockets>=12.0",
+    "pydantic>=2.0",
+
+    # --- frontend ---
+    "streamlit>=1.30",
+    "requests>=2.31",
+    "websocket-client>=1.7",
+    "altair>=5.0",
+
+    # --- data / viz ---
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+    "seaborn>=0.13",
+
+    # --- ML ---
+    "scikit-learn>=1.3",
+    "joblib>=1.3",
+    "lightgbm>=4.0",
+    # tensorflow: 2.16+ підтримує Python 3.12 та має keras 3 вбудований
+    # 2.14 вимагає окремого keras, 2.16+ — keras вбудований
+    "tensorflow>=2.16",
+    "shap>=0.44",
+
+    # --- telemetry parsing ---
+    "pymavlink>=2.4.40",   # .tlog парсинг (основний шлях — flight.tlog)
+    "bagpy>=0.5",          # .bag парсинг (legacy, тільки якщо є ROS-файли)
+]
+
+# ── Optional dependency groups ─────────────────────────────────────────────────
+[project.optional-dependencies]
+# Для розробки та дослідження (Colab-сумісні)
+research = [
+    "optuna>=3.0",
+    "optuna-dashboard>=0.14",
+    "ipykernel>=6.0",
+    "jupyter>=1.0",
+]
+# Тільки dev-інструменти
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.4",
+    "mypy>=1.8",
+]
+
+# ── Точки входу ────────────────────────────────────────────────────────────────
+[project.scripts]
+ews-server = "backend.app:app"   # uvicorn uav-ews:ews-server --reload
+
+# ── Build system ───────────────────────────────────────────────────────────────
+[build-system]
+requires      = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend"]
+
+# ── uv-специфічні налаштування ─────────────────────────────────────────────────
+# УВАГА: python-version і system-site-packages — це НЕ ключі [tool.uv].
+# Версія Python задається через файл .python-version поруч з pyproject.toml:
+#     echo "3.11" > .python-version
+#     uv python pin 3.11        ← або цією командою
+#
+# [tool.uv] підтримує лише: compile-bytecode, dev-dependencies, sources,
+#     index-url, extra-index-url, constraint-dependencies, override-dependencies тощо.
+# Документація: https://docs.astral.sh/uv/reference/settings/
+
+[tool.uv]
+compile-bytecode = true    # компілювати .pyc при uv sync (швидший cold start)
+
+[tool.uv.sources]
+# Підключення локальних або git-пакетів (зараз не потрібно):
+# my-local-pkg = { path = "./local_packages/my-pkg", editable = true }
+
+# ── Ruff (linter) ──────────────────────────────────────────────────────────────
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]   # довгі рядки — дозволені у ML коді
+
+# ── Mypy ────────────────────────────────────────────────────────────────────────
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true   # tensorflow/lightgbm не мають повних stubs

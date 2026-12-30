@@ -1,0 +1,141 @@
+{
+  "model_version": "ews_lgbm_2026-03-08_22-49-36",
+  "created_at": "2026-03-08_22-49-36",
+  "task": "early_warning_system",
+  "time_steps": 75,
+  "stride": 18,
+  "fs_hz": 10,
+  "labeling": "t_end",
+  "imu_cols": [
+    "angular_velocity.x",
+    "angular_velocity.y",
+    "angular_velocity.z",
+    "linear_acceleration.x",
+    "linear_acceleration.y",
+    "linear_acceleration.z"
+  ],
+  "latent_dim": 64,
+  "encoder_path": "/content/drive/MyDrive/Colab Notebooks/AE_MAH_project/models/imu_encoder_dynamic.keras",
+  "encoder_frozen": true,
+  "encoder_variant": "A",
+  "n_features": 178,
+  "h_list": [
+    10,
+    20,
+    30
+  ],
+  "thresholds": {
+    "10": 0.38000000000000006,
+    "20": 0.6800000000000002,
+    "30": 0.45000000000000007
+  },
+  "flight_thresholds": {
+    "10": 0.378,
+    "20": 0.4,
+    "30": 0.6
+  },
+  "fbeta_beta": 2.0,
+  "split_by": "base_flight_name",
+  "aug_leakage_fix": true,
+  "groupkfold_by": "base_flight_id",
+  "test_base_names": [
+    "carbonZ_2018-07-30-17-36-35_engine_failure_with_emr_traj.bag",
+    "carbonZ_2018-09-11-14-16-55_no_failure.bag",
+    "carbonZ_2018-09-11-14-22-07_2_engine_failure.bag",
+    "carbonZ_2018-09-11-14-52-54_left_aileron__right_aileron__failure.bag",
+    "carbonZ_2018-09-11-15-05-11_1_elevator_failure.bag",
+    "carbonZ_2018-09-11-15-06-34_2_rudder_right_failure.bag",
+    "carbonZ_2018-10-05-14-37-22_1_no_failure.bag",
+    "carbonZ_2018-10-18-11-06-06_engine_failure_with_emr_traj.bag"
+  ],
+  "test_row_metrics": {
+    "10": {
+      "ap": 0.12953076096481006,
+      "f1": 0.10526315789473684,
+      "fbeta": 0.09803921568627451
+    },
+    "20": {
+      "ap": 0.36474239175427137,
+      "f1": 0.28888888888888886,
+      "fbeta": 0.22569444444444445
+    },
+    "30": {
+      "ap": 0.4303185540373393,
+      "f1": 0.5433070866141733,
+      "fbeta": 0.6261343012704175
+    }
+  },
+  "test_flight_metrics": {
+    "10": {
+      "ap": 1.0,
+      "f1": 1.0
+    },
+    "20": {
+      "ap": 1.0,
+      "f1": 1.0
+    },
+    "30": {
+      "ap": 1.0,
+      "f1": 1.0
+    }
+  },
+  "test_per_type_ap": {
+    "10": {
+      "aileron_failure": 0.18042632123091895,
+      "elevator_failure": 0.13,
+      "engine_failure": 0.15972599234174534,
+      "no_failure": null,
+      "rudder_failure": 0.25977443609022555
+    },
+    "20": {
+      "aileron_failure": 0.2966812291620476,
+      "elevator_failure": 0.4173817764726856,
+      "engine_failure": 0.3811664932479748,
+      "no_failure": null,
+      "rudder_failure": 0.8761183261183262
+    },
+    "30": {
+      "aileron_failure": 0.41079826652269547,
+      "elevator_failure": 0.5032247141763929,
+      "engine_failure": 0.4156392313841114,
+      "no_failure": null,
+      "rudder_failure": 0.9139855556347365
+    }
+  },
+  "cv_metrics": {
+    "10": {
+      "ap_mean": 0.09936028538778725,
+      "ap_std": 0.048082871570004695,
+      "f1_mean": 0.08252283157943535
+    },
+    "20": {
+      "ap_mean": 0.21465279723822137,
+      "ap_std": 0.09519950353081999,
+      "f1_mean": 0.13817026425646112
+    },
+    "30": {
+      "ap_mean": 0.2664048522829715,
+      "ap_std": 0.0626319198530387,
+      "f1_mean": 0.32592244788226
+    }
+  },
+  "optuna": {
+    "10": {
+      "best_val_ap": 0.19405171213117284,
+      "best_iteration": 5,
+      "n_trials": 60
+    },
+    "20": {
+      "best_val_ap": 0.32635763724823363,
+      "best_iteration": 34,
+      "n_trials": 60
+    },
+    "30": {
+      "best_val_ap": 0.4718915040510906,
+      "best_iteration": 28,
+      "n_trials": 60
+    }
+  },
+  "lightgbm_version": "4.6.0",
+  "tensorflow_version": "2.19.0"
+}
